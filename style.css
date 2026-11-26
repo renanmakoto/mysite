@@ -3,10 +3,13 @@
 :root {
   --header-height: 3rem;
   --font-semi: 600;
-  --first-color: #00ADA2;
-  --first-color-light: #33c0b3;
-  --second-color: #0E2431;
-  --background-color: #E2E5E9;
+  --accent-color: #345D96;
+  --accent-hover: #2F4668;
+  --ink-color: #252F3E;
+  --muted-color: #565C65;
+  --background-color: #F9F9F7;
+  --surface-color: #FFFFFF;
+  --border-color: #E6E6E2;
   --body-font: 'Poppins', sans-serif;
   --big-font-size: 2rem;
   --h2-font-size: 1.25rem;
@@ -46,7 +49,7 @@ body {
   margin: var(--header-height) 0 0 0;
   font-family: var(--body-font);
   font-size: var(--normal-font-size);
-  color: var(--second-color);
+  color: var(--ink-color);
   background-color: var(--background-color);
 }
 
@@ -87,8 +90,8 @@ img {
   top: 0;
   left: 0;
   z-index: var(--z-fixed);
-  background-color: var(--background-color);
-  box-shadow: 0 1px 4px rgba(146, 161, 176, 0.15);
+  background-color: var(--surface-color);
+  box-shadow: 0 1px 0 var(--border-color);
 }
 
 .nav {
@@ -101,7 +104,7 @@ img {
 
 .navLogo {
   margin-right: 32rem;
-  color: var(--first-color);
+  color: var(--accent-color);
   display: inline-flex;
   gap: 0.5rem;
 }
@@ -117,7 +120,7 @@ img {
   width: 100%;
   height: 100%;
   padding: 2rem;
-  background-color: var(--second-color);
+  background-color: var(--ink-color);
   transition: 0.5s;
 }
 
@@ -131,7 +134,14 @@ img {
 }
 
 .navLink:hover {
-  color: var(--first-color-light);
+  color: var(--accent-hover);
+}
+
+@media (max-width: 767.98px) {
+  .navMenu {
+    --accent-color: #BBCAE4;
+    --accent-hover: #E1E7F1;
+  }
 }
 
 .navLink::after,
@@ -143,13 +153,13 @@ img {
   left: 0;
   right: 0;
   bottom: -2px;
-  background-color: var(--first-color);
+  background-color: var(--accent-color);
   transition: width 0.3s ease;
   margin: 0 auto;
 }
 
 .navToggle {
-  color: var(--second-color);
+  color: var(--ink-color);
   font-size: 1.5rem;
   cursor: pointer;
 }
@@ -162,7 +172,7 @@ img {
   left: 0;
   right: 0;
   bottom: -2px;
-  background-color: var(--first-color);
+  background-color: var(--accent-color);
   transition: width 0.3s ease;
   margin: 0 auto;
 }
@@ -170,12 +180,6 @@ img {
 .show {
   right: 0;
 }
-
-.skills .skillsCard,
-.skills .skillsLearningCard {
-  background-color: var(--background-color);
-}
-
 
 @media screen and (min-width: 768px) {
   .navMenu {
@@ -194,7 +198,7 @@ img {
   }
 
   .navLink {
-    color: var(--second-color);
+    color: var(--ink-color);
   }
 
   .navToggle {
@@ -205,7 +209,7 @@ img {
 .sectionTitle {
   position: relative;
   font-size: var(--h2-font-size);
-  color: var(--first-color);
+  color: var(--ink-color);
   margin-top: var(--mb-2);
   margin-bottom: var(--mb-4);
   text-align: center;
@@ -220,7 +224,7 @@ img {
   right: 0;
   margin: auto;
   top: 2rem;
-  background-color: var(--first-color);
+  background-color: var(--accent-color);
 }
 
 .bdGrid {
@@ -250,21 +254,22 @@ img {
 }
 
 .homeTitleColor {
-  color: var(--first-color);
+  color: var(--accent-color);
 }
 
 .button {
   display: inline-block;
-  background-color: var(--first-color);
+  background-color: var(--accent-color);
   color: #fff;
   padding: 0.75rem 2.5rem;
   font-weight: var(--font-semi);
   border-radius: 0.5rem;
-  transition: box-shadow 0.3s;
+  transition: background-color 0.3s, box-shadow 0.3s;
   cursor: pointer;
 }
 
 .button:hover {
+  background-color: var(--accent-hover);
   box-shadow: 0 10px 36px rgba(0, 0, 0, 0.15);
 }
 
@@ -303,7 +308,7 @@ img {
   width: 190px;
   padding: 0.5rem 1rem;
   border-radius: 0.5rem;
-  box-shadow: 0 4px 25px rgba(14, 36, 49, 0.15);
+  box-shadow: 0 4px 25px rgba(37, 47, 62, 0.12);
   font-weight: var(--font-semi);
   transition: transform 0.3s;
 }
@@ -311,7 +316,7 @@ img {
 .skillsIcon,
 .skillsData i {
   font-size: var(--icon-size);
-  color: var(--first-color);
+  color: var(--muted-color);
   margin-right: var(--mb-2);
   display: inline-block;
   vertical-align: middle;
@@ -377,7 +382,7 @@ img {
   height: 100%;
   border-radius: 0.5rem;
   padding: 2rem;
-  box-shadow: 0 4px 25px rgba(14, 36, 49, 0.15);
+  box-shadow: 0 4px 25px rgba(37, 47, 62, 0.12);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -398,7 +403,7 @@ img {
 }
 
 .workCardFront {
-  background-color: var(--first-color);
+  background-color: var(--accent-color);
   color: white;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
@@ -409,7 +414,7 @@ img {
 .workCardDesc {
   position: relative;
   z-index: 1;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(37, 47, 62, 0.85);
   padding: 0.3rem 0.75rem;
   border-radius: 0.5rem;
   color: white;
@@ -424,8 +429,8 @@ img {
 }
 
 .workCardBack {
-  background-color: white;
-  color: var(--second-color);
+  background-color: var(--surface-color);
+  color: var(--ink-color);
   transform: rotateY(180deg);
   opacity: 0.9;
 }
@@ -438,17 +443,18 @@ img {
 .workCardButton {
   position: relative;
   z-index: 2;
-  background-color: var(--first-color);
+  background-color: var(--accent-color);
   color: #fff;
   padding: 0.5rem 1.5rem;
   font-weight: var(--font-semi);
   border-radius: 0.5rem;
-  transition: box-shadow 0.3s;
+  transition: background-color 0.3s, box-shadow 0.3s;
   margin-top: auto;
   cursor: pointer;
 }
 
 .workCardButton:hover {
+  background-color: var(--accent-hover);
   box-shadow: 0 10px 36px rgba(0, 0, 0, 0.15);
 }
 
@@ -465,7 +471,7 @@ img {
 
 .contactLink {
   font-size: var(--normal-font-size);
-  color: var(--first-color);
+  color: var(--accent-color);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -478,11 +484,11 @@ img {
 }
 
 .contactLink:hover {
-  color: var(--first-color-light);
+  color: var(--accent-hover);
 }
 
 .footer {
-  background-color: var(--first-color);
+  background-color: var(--ink-color);
   color: #fff;
   text-align: center;
   font-weight: var(--font-semi);
@@ -576,7 +582,7 @@ img {
 .skillsIntro {
   max-width: 680px;
   margin: 0 auto;
-  color: #5d727d;
+  color: var(--muted-color);
   text-align: center;
   line-height: 1.75;
 }
@@ -601,7 +607,7 @@ img {
   width: 42px;
   height: 3px;
   margin: 0.65rem auto 0;
-  background-color: var(--first-color);
+  background-color: var(--accent-color);
   border-radius: 10px;
 }
 
@@ -620,10 +626,10 @@ img {
   min-height: 64px;
   gap: 0.7rem;
   padding: 0.5rem 1rem;
-  border: 1px solid #e4eeee;
+  border: 1px solid var(--border-color);
   border-radius: 0.65rem;
-  background: #fff;
-  box-shadow: 0 4px 22px rgba(14, 36, 49, 0.09);
+  background: var(--surface-color);
+  box-shadow: 0 4px 22px rgba(37, 47, 62, 0.06);
   font-size: 0.91rem;
   transition:
     transform 0.25s ease,
@@ -633,7 +639,7 @@ img {
 .skills .skillsCard:hover,
 .skills .skillsLearningCard:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 27px rgba(14, 36, 49, 0.14);
+  box-shadow: 0 8px 27px rgba(37, 47, 62, 0.12);
 }
 
 .skills .skillsCard i {
@@ -669,10 +675,10 @@ img {
   min-width: 0;
   gap: 0.6rem;
   padding: 1.35rem;
-  border: 1px solid #e4eeee;
+  border: 1px solid var(--border-color);
   border-radius: 0.75rem;
-  background: #fff;
-  box-shadow: 0 4px 22px rgba(14, 36, 49, 0.09);
+  background: var(--surface-color);
+  box-shadow: 0 4px 22px rgba(37, 47, 62, 0.06);
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
@@ -689,7 +695,7 @@ img {
 }
 
 .skillsLearningText {
-  color: #5d727d;
+  color: var(--muted-color);
   font-size: 0.87rem;
   font-weight: 400;
   line-height: 1.7;

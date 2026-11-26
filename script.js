@@ -47,7 +47,6 @@ document.querySelector('.button[href="#contact"]').addEventListener('click', fun
 })
 
 const buttons = document.querySelectorAll('.button')
-const icons = document.querySelectorAll('.contactLink i')
 
 buttons.forEach(button => {
     button.addEventListener('mouseover', () => {
@@ -56,15 +55,5 @@ buttons.forEach(button => {
 
     button.addEventListener('mouseout', () => {
         button.style.boxShadow = '0 10px 36px rgba(0, 0, 0, 0.15)'
-    })
-})
-
-icons.forEach(icon => {
-    icon.addEventListener('mouseover', () => {
-        icon.style.color = '#33c0b3'
-    })
-
-    icon.addEventListener('mouseout', () => {
-        icon.style.color = '#00ADA2'
     })
 })
