@@ -50,6 +50,17 @@ body {
   background-color: var(--background-color);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .sessionIntro body {
+    animation: sessionFadeIn 2s ease-out;
+  }
+}
+
+@keyframes sessionFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 h1, h2, p {
   margin: 0;
 }

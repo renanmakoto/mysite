@@ -5,6 +5,16 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>Renan Avelan | Software Developer</title>
+    <script>
+        try {
+            if (!sessionStorage.getItem('portfolioIntroSeen')) {
+                sessionStorage.setItem('portfolioIntroSeen', '1')
+                document.documentElement.classList.add('sessionIntro')
+            }
+        } catch {
+            // Show the page immediately when session storage is unavailable.
+        }
+    </script>
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'/>
     <link href='https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css' rel='stylesheet'/>
     <link href="style.css" rel="stylesheet"/>
@@ -331,7 +341,6 @@
         <p>&#169; 2026 - Renan Avelan</p>
     </footer>
 
-    <script src="https://unpkg.com/scrollreveal"></script>
     <script src="script.js"></script>
 </body>
 </html>

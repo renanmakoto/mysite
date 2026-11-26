@@ -46,21 +46,6 @@ document.querySelector('.button[href="#contact"]').addEventListener('click', fun
     document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' })
 })
 
-const sr = ScrollReveal({
-    origin: 'top',
-    distance: '80px',
-    duration: 2000,
-    reset: true
-})
-
-sr.reveal('.homeTitle', {})
-sr.reveal('.button', { delay: 200 })
-sr.reveal('.aboutText', { delay: 400 })
-sr.reveal('.skillsData', { interval: 200 })
-sr.reveal('.workCard', { interval: 200 })
-sr.reveal('.contactLink', { interval: 200 })
-
-
 const buttons = document.querySelectorAll('.button')
 const icons = document.querySelectorAll('.contactLink i')
 
