@@ -97,20 +97,9 @@ img {
 .nav {
   height: var(--header-height);
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   font-weight: var(--font-semi);
-}
-
-.navLogo {
-  margin-right: 32rem;
-  color: var(--accent-color);
-  display: inline-flex;
-  gap: 0.5rem;
-}
-
-.navLogo span {
-  display: inline-block;
 }
 
 .navMenu {
@@ -120,6 +109,7 @@ img {
   width: 100%;
   height: 100%;
   padding: 2rem;
+  text-align: center;
   background-color: var(--ink-color);
   transition: 0.5s;
 }
@@ -187,12 +177,14 @@ img {
     height: auto;
     padding: 0;
     background-color: transparent;
+  }
+
+  .navList {
     display: flex;
-    justify-content: flex-end;
+    gap: var(--mb-6);
   }
 
   .navItem {
-    margin-left: var(--mb-6);
     margin-bottom: 0;
   }
 
@@ -527,16 +519,6 @@ img {
 
   .nav {
     height: calc(var(--header-height) + 1rem);
-  }
-
-  .navList {
-    display: flex;
-    padding-top: 0;
-  }
-
-  .navItem {
-    margin-left: var(--mb-6);
-    margin-bottom: 0;
   }
 
   .home {
