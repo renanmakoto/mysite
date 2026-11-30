@@ -13,25 +13,70 @@ showMenu('navToggle', 'navMenu')
 
 const navLink = document.querySelectorAll('.navLink')
 const sections = document.querySelectorAll('section')
+const header = document.querySelector('.lHeader')
+const scrollAreas = [...sections, document.querySelector('.footer')]
+const motionAllowed = window.matchMedia('(prefers-reduced-motion: no-preference)')
 
-window.addEventListener('scroll', () => {
-    let currentSection = ''
+function updateActiveLink() {
+    let currentSection = sections[0].id
+    const marker = window.scrollY + header.offsetHeight + 1
 
     sections.forEach(section => {
-        const sectionTop = section.offsetTop
-        const sectionHeight = section.clientHeight
-        if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
-            currentSection = section.getAttribute('id')
-        }
+        if (section.offsetTop <= marker) currentSection = section.id
     })
+    if (window.scrollY + document.documentElement.clientHeight >= document.documentElement.scrollHeight - 1) {
+        currentSection = sections[sections.length - 1].id
+    }
 
     navLink.forEach(link => {
-        link.classList.remove('active')
-        if (link.getAttribute('href').includes(currentSection)) {
-            link.classList.add('active')
-        }
+        link.classList.toggle('active', link.hash === '#' + currentSection)
     })
-})
+}
+
+window.addEventListener('scroll', updateActiveLink, { passive: true })
+window.addEventListener('pageshow', updateActiveLink)
+
+let lastSnapWheelTime = -Infinity
+let lastSnapDirection = 0
+
+window.addEventListener('wheel', event => {
+    if (!motionAllowed.matches || event.ctrlKey || event.defaultPrevented || !event.cancelable ||
+        Math.abs(event.deltaY) <= Math.abs(event.deltaX) || document.querySelector('#navMenu.show')) return
+
+    const direction = Math.sign(event.deltaY)
+    const time = performance.now()
+    if (direction === lastSnapDirection && time - lastSnapWheelTime < 160) {
+        // Keep the tail of one trackpad gesture from interrupting its snap.
+        event.preventDefault()
+        lastSnapWheelTime = time
+        return
+    }
+
+    const viewport = document.documentElement
+    const maxScroll = viewport.scrollHeight - viewport.clientHeight
+    const headerHeight = header.offsetHeight
+    const y = window.scrollY
+    const sectionStart = area => Math.min(maxScroll, Math.max(0, area.offsetTop - headerHeight))
+
+    for (let i = 1; i < scrollAreas.length; i++) {
+        const previous = scrollAreas[i - 1]
+        // Leave the interior of a tall section to the browser's native scrolling.
+        const previousEnd = Math.max(sectionStart(previous),
+            previous.offsetTop + previous.offsetHeight - viewport.clientHeight)
+        const nextStart = sectionStart(scrollAreas[i])
+        const atBoundary = direction > 0
+            ? y >= previousEnd - 1 && y < nextStart - 1
+            : y > previousEnd + 1 && y <= nextStart + 1
+
+        if (atBoundary) {
+            event.preventDefault()
+            lastSnapWheelTime = time
+            lastSnapDirection = direction
+            window.scrollTo({ top: direction > 0 ? nextStart : previousEnd, behavior: 'smooth' })
+            return
+        }
+    }
+}, { passive: false })
 
 navLink.forEach(n => n.addEventListener('click', function() {
     navLink.forEach(n => n.classList.remove('active'))
@@ -43,5 +88,5 @@ navLink.forEach(n => n.addEventListener('click', function() {
 
 document.querySelector('.button[href="#contact"]').addEventListener('click', function(e) {
     e.preventDefault()
-    document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' })
+    document.querySelector('#contact').scrollIntoView()
 })
