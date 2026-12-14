@@ -17,6 +17,33 @@ const header = document.querySelector('.lHeader')
 const scrollAreas = [...sections, document.querySelector('.footer')]
 const motionAllowed = window.matchMedia('(prefers-reduced-motion: no-preference)')
 
+if ('IntersectionObserver' in window) {
+    const titleObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.intersectionRatio >= 0.75) {
+                entry.target.classList.add('isTyping')
+            } else if (!entry.isIntersecting) {
+                entry.target.classList.remove('isTyping')
+            }
+        })
+    }, { rootMargin: `-${header.offsetHeight}px 0px 0px`, threshold: [0, 0.75] })
+
+    document.querySelectorAll('.sectionTitle').forEach(title => {
+        const name = title.textContent
+        title.setAttribute('aria-label', name)
+        const letters = Array.from(name, (character, index) => {
+            const letter = document.createElement('span')
+            letter.className = 'titleLetter'
+            letter.setAttribute('aria-hidden', 'true')
+            letter.style.setProperty('--letter-index', index)
+            letter.textContent = character
+            return letter
+        })
+        title.replaceChildren(...letters)
+        titleObserver.observe(title)
+    })
+}
+
 function updateActiveLink() {
     let currentSection = sections[0].id
     const marker = window.scrollY + header.offsetHeight + 1
@@ -79,6 +106,14 @@ window.addEventListener('wheel', event => {
 }, { passive: false })
 
 navLink.forEach(n => n.addEventListener('click', function() {
+    const visibleTitle = document.querySelector(this.hash + ' .sectionTitle.isTyping')
+    if (visibleTitle && motionAllowed.matches) {
+        // Replay when the menu opens a title that is already in view.
+        visibleTitle.classList.remove('isTyping')
+        void visibleTitle.offsetWidth
+        visibleTitle.classList.add('isTyping')
+    }
+
     navLink.forEach(n => n.classList.remove('active'))
     this.classList.add('active')
 

@@ -17,8 +17,8 @@
     </script>
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'/>
     <link href='https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css' rel='stylesheet'/>
-    <link href="style.css" rel="stylesheet"/>
-    <link rel="icon" type="image/x-icon" href="./assets/rm.png">
+    <link href="style.css?v=487fe5f148" rel="stylesheet"/>
+    <link rel="icon" type="image/png" sizes="256x256" href="./assets/favicon.png?v=d03a673c55">
 </head>
 <body>
     <header class="lHeader">
@@ -29,7 +29,7 @@
                     <li class="navItem"><a href="#about" class="navLink">About</a></li>
                     <li class="navItem"><a href="#skills" class="navLink">Skills</a></li>
                     <li class="navItem"><a href="#work" class="navLink">Projects</a></li>
-                    <li class="navItem"><a href="#contact" class="navLink">Contact</a></li>
+                    <li class="navItem"><a href="#contact" class="navLink">Contact me</a></li>
                 </ul>
             </div>
             <div class="navToggle" id="navToggle">
@@ -40,8 +40,8 @@
 
     <main class="lMain">
         <section class="home" id="home">
-            <h1 class="homeTitle">Hi,<br>I'm <span class="homeTitleColor">Renan</span>.</h1>
-            <a href="#contact" class="button">Contact</a>
+            <h1 class="homeTitle"><span class="homeTitleRegular">Hi,</span><br>I'm <span class="homeTitleColor">Renan</span><span class="homeTitleRegular">.</span></h1>
+            <a href="#contact" class="button">Let's talk!</a>
         </section>
 
         <section class="about section" id="about">
@@ -66,10 +66,8 @@
     <h2 class="sectionTitle">Skills</h2>
     <div class="skillsLayout">
 
-        <div class="skillsGroup">
-            <div class="skillsGroupHeader">
-                <h3 class="skillsGroupTitle">What I Build With</h3>
-            </div>
+        <div class="skillsGroup skillsGroup--tools">
+            <h3 class="skillsGroupTitle">What I build with:</h3>
 
             <div class="skillsCards">
                 <div class="skillsData skillsCard">
@@ -154,30 +152,26 @@
             </div>
         </div>
 
-        <div class="skillsGroup">
-            <div class="skillsGroupHeader">
-                <h3 class="skillsGroupTitle">The Way</h3>
-            </div>
-
-            <div class="skillsCards skillsCards--approach">
+        <div class="skillsCardScroller" role="group" aria-label="Development skills" tabindex="0">
+            <div class="skillsCards--approach">
                 <div class="skillsData skillsCard skillsCard--approach">
                     <i class="bx bx-bulb skillsIcon" aria-hidden="true"></i>
-                    <span class="skillsName">Problem Solving</span>
+                    <span class="skillsName skillsName--short">Problem Solving</span>
                 </div>
 
                 <div class="skillsData skillsCard skillsCard--approach">
                     <i class="bx bx-search-alt skillsIcon" aria-hidden="true"></i>
-                    <span class="skillsName">Critical Thinking</span>
+                    <span class="skillsName skillsName--short">Critical Thinking</span>
                 </div>
 
                 <div class="skillsData skillsCard skillsCard--approach">
                     <i class="bx bx-git-branch skillsIcon" aria-hidden="true"></i>
-                    <span class="skillsName">Technical Decision-Making</span>
+                    <span class="skillsName skillsName--medium">Technical decision-making</span>
                 </div>
 
                 <div class="skillsData skillsCard skillsCard--approach">
                     <i class="bx bx-wrench skillsIcon" aria-hidden="true"></i>
-                    <span class="skillsName">Debugging &amp; Troubleshooting</span>
+                    <span class="skillsName">Debugging and troubleshooting</span>
                 </div>
             </div>
         </div>
@@ -197,7 +191,7 @@
                         </div>
                         <div class="workCardBack">
                             <img src="./assets/1-back.png" alt="Viktor Danko Project Screenshot Back" class="workCardImageBack">
-                            <a href="https://viktordanko.com.br/" target="_blank" class="workCardButton">Click here to see it</a>
+                            <a href="https://viktordanko.com.br/" target="_blank" class="workCardButton">Visit the website</a>
                         </div>
                     </div>
                 </div>
@@ -212,7 +206,7 @@
                         </div>
                         <div class="workCardBack">
                             <img src="./assets/2-back.png" alt="Bruno Calve Project Screenshot Back" class="workCardImageBack">
-                            <a href="https://brunocalve.netlify.app/" target="_blank" class="workCardButton">Click here to see it</a>
+                            <a href="https://brunocalve.netlify.app/" target="_blank" class="workCardButton">Visit the website</a>
                         </div>
                     </div>
                 </div>
@@ -285,7 +279,7 @@
         </section>
 
         <section class="contact section" id="contact">
-            <h2 class="sectionTitle">Contact</h2>
+            <h2 class="sectionTitle">Contact me</h2>
             <div class="contactContainer bdGrid">
                 <div class="contactLinks">
                     <a href="https://www.linkedin.com/in/renanmakoto/" target="_blank" class="contactLink">
@@ -303,10 +297,9 @@
     </main>
 
     <footer class="footer">
-        <p class="footerTitle">Thank you for visiting!</p>
         <p>&#169; 2026 - Renan Avelan</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=0dec4cead8"></script>
 </body>
 </html>
