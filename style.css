@@ -665,11 +665,17 @@ img {
 
 .skillsCards--approach {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
   width: max-content;
-  min-width: 100%;
+  margin-inline: auto;
   gap: 0.5rem;
+}
+
+@media screen and (min-width: 60rem) {
+  .skillsCards--approach {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    min-width: 100%;
+  }
 }
 
 .skills .skillsCard--approach {
