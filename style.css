@@ -205,51 +205,31 @@ img {
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  .titleLetter {
-    --keystroke: 95ms;
+  .titleRemainder {
+    position: relative;
     color: transparent;
     white-space: pre;
-    background: linear-gradient(var(--accent-color), var(--accent-color)) left center / 0 0.8em no-repeat;
   }
 
-  .sectionTitle.isTyping .titleLetter {
-    animation: typeLetter var(--keystroke) step-end forwards;
-    animation-delay: calc(var(--letter-index) * var(--keystroke));
-  }
-
-  .titleLetter:last-child {
-    position: relative;
-  }
-
-  .sectionTitle.isTyping .titleLetter:last-child::after {
+  .isTyping .titleRemainder::before {
     content: "";
     position: absolute;
-    left: calc(100% + 0.04em);
+    left: 0.04em;
     top: 50%;
     transform: translateY(-50%);
     width: 0.4em;
     height: 0.8em;
     background-color: var(--accent-color);
-    opacity: 0;
+  }
+
+  .titleRemainder:empty::before {
     animation: blinkCursor 1s step-end infinite;
-    animation-delay: calc((var(--letter-index) + 1) * var(--keystroke));
   }
 }
 
 @keyframes blinkCursor {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
-}
-
-@keyframes typeLetter {
-  from {
-    color: transparent;
-    background-size: 0.4em 0.8em;
-  }
-  to {
-    color: var(--ink-color);
-    background-size: 0 0.8em;
-  }
 }
 
 .bdGrid {

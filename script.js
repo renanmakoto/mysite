@@ -16,31 +16,61 @@ const sections = document.querySelectorAll('section')
 const header = document.querySelector('.lHeader')
 const scrollAreas = [...sections, document.querySelector('.footer')]
 const motionAllowed = window.matchMedia('(prefers-reduced-motion: no-preference)')
+const titleTimers = new WeakMap()
+
+function prepareTitle(title) {
+    const name = title.textContent
+    title.setAttribute('aria-label', name)
+    // The untyped suffix reserves the full title width and carries a single cursor.
+    const remaining = document.createElement('span')
+    remaining.className = 'titleRemainder'
+    remaining.textContent = name
+    title.replaceChildren(document.createTextNode(''), remaining)
+}
+
+function setTitleVisible(title, visible) {
+    clearInterval(titleTimers.get(title))
+    titleTimers.delete(title)
+    title.classList.toggle('isTyping', visible)
+
+    const name = title.getAttribute('aria-label')
+    const typed = title.firstChild
+    const remaining = title.lastElementChild
+    typed.data = ''
+    remaining.textContent = name
+    if (!visible || !motionAllowed.matches) return
+
+    let index = 0
+    const timer = setInterval(() => {
+        index++
+        typed.data = name.slice(0, index)
+        remaining.textContent = name.slice(index)
+        if (index === name.length) {
+            clearInterval(timer)
+            titleTimers.delete(title)
+        }
+    }, 95)
+    titleTimers.set(title, timer)
+}
 
 if ('IntersectionObserver' in window) {
     const titleObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
-            if (entry.intersectionRatio >= 0.75) {
-                entry.target.classList.add('isTyping')
+            if (entry.intersectionRatio >= 0.75 && !entry.target.classList.contains('isTyping')) {
+                setTitleVisible(entry.target, true)
             } else if (!entry.isIntersecting) {
-                entry.target.classList.remove('isTyping')
+                setTitleVisible(entry.target, false)
             }
         })
     }, { rootMargin: `-${header.offsetHeight}px 0px 0px`, threshold: [0, 0.75] })
 
     document.querySelectorAll('.sectionTitle').forEach(title => {
-        const name = title.textContent
-        title.setAttribute('aria-label', name)
-        const letters = Array.from(name, (character, index) => {
-            const letter = document.createElement('span')
-            letter.className = 'titleLetter'
-            letter.setAttribute('aria-hidden', 'true')
-            letter.style.setProperty('--letter-index', index)
-            letter.textContent = character
-            return letter
-        })
-        title.replaceChildren(...letters)
+        prepareTitle(title)
         titleObserver.observe(title)
+    })
+
+    motionAllowed.addEventListener('change', () => {
+        document.querySelectorAll('.sectionTitle.isTyping').forEach(title => setTitleVisible(title, true))
     })
 }
 
@@ -107,12 +137,7 @@ window.addEventListener('wheel', event => {
 
 navLink.forEach(n => n.addEventListener('click', function() {
     const visibleTitle = document.querySelector(this.hash + ' .sectionTitle.isTyping')
-    if (visibleTitle && motionAllowed.matches) {
-        // Replay when the menu opens a title that is already in view.
-        visibleTitle.classList.remove('isTyping')
-        void visibleTitle.offsetWidth
-        visibleTitle.classList.add('isTyping')
-    }
+    if (visibleTitle) setTitleVisible(visibleTitle, true)
 
     navLink.forEach(n => n.classList.remove('active'))
     this.classList.add('active')
